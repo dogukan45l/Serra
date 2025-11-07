@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serra 💜 Doğum Günün Kutlu Olsun</title>
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #0e0b10;
+  font-family: 'Poppins', sans-serif;
+  color: #eee;
+  position: relative;
+}
+
+/* Arka plan video */
+#backgroundVideo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  filter: brightness(0.5) blur(1px);
+}
+
+/* Zarf */
+.envelope {
+  position: fixed;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: 250px;
+  height: 160px;
+  background: linear-gradient(145deg, #3a2a45, #201a24);
+  border: 2px solid #5d4667;
+  border-radius: 10px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.05);
+  cursor: pointer;
+  z-index: 10; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: #fff;
+  font-size: 18px;
+  transition: transform 0.5s ease;
+}
+
+/* Açılma animasyonu */
+.envelope.opened {
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+}
+
+/* Mektup */
+.letter {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: rgba(43,30,51,0.95);
+  border-radius: 12px;
+  padding: 20px;
+  width: 85%;
+  max-width: 600px;
+  max-height: 70vh;
+  overflow-y: auto;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
+  z-index: 9;
+}
+
+.letter.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Plak */
+.vinyl {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1d181f 40%, #302736 70%, #000 100%);
+  border: 2px solid #5d4667;
+  animation: spin 4s linear infinite;
+  animation-play-state: paused;
+  box-shadow: 0 0 15px rgba(100,80,110,0.4);
+}
+
+.vinyl.spin {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Pinkie Pie konfeti */
+.confetti-piece {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 15;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  0% { transform: translate(0,0) rotate(0deg); opacity:1; }
+  100% { transform: translate(var(--x,0px), var(--y,500px)) rotate(720deg); opacity:0; }
+}
+
+audio { display: none; }
+</style>
+</head>
+<body>
+
+<video id="backgroundVideo" loop muted playsinline>
+  <source src="background.mp4" type="video/mp4">
+</video>
+
+<div class="envelope" id="envelope">Açmak için tıkla 💌</div>
+
+<div class="letter" id="letter">
+  <h2>💜 Serra Doğum Günün Kutlu Olsun 💜</h2>
+  <p>
+    Serra sen benim için yeri geldiğinde bir dost, bir kardeş, bir arkadaş, bir bacikosun.<br>
+    Seni anlatamayacağım kadar çok önemsiyorum.<br>
+    Seninle birçok güzel anımız oldu, ben bu anıları kafamdan atamıyorum.<br>
+    Eskişehir, konserler, kış akşamları mal mal dolaşmamız, tiyatro... Bunlardan sadece birkaçı.<br>
+    Sana sahip olduğum için o kadar şanslıyım ki, senin gibi bir dostu bir daha asla bulabilir miyim bilmiyorum.<br>
+    Seni her şeyden çok seviyorum, sen benim için tarif edilemeyecek bir dostsun.<br>
+    18 yaşında her şey istediğince olur, hiçbir şeyin seni üzmesine izin verme.<br>
+    Sen her şeyden daha özel ve anlamlısın.<br>
+    Seni çok seviyorum. Daha birçok anımız olur umarım.<br>
+    Seni seviyorum ve anlatamayacağım kadar çok şey söylemek istiyorum. 💜
+  </p>
+</div>
+
+<div class="vinyl" id="vinyl"></div>
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const music = document.getElementById("music");
+const vinyl = document.getElementById("vinyl");
+const bgVideo = document.getElementById("backgroundVideo");
+
+function createConfetti() {
+  for (let i = 0; i < 20; i++) { // daha az ama büyük
+    const confetti = document.createElement('img');
+    confetti.src = 'pinkiepie.png'; // buraya PNG dosyası
+    confetti.classList.add('confetti-piece');
+    confetti.style.left = Math.random()*window.innerWidth + 'px';
+    confetti.style.top = '-50px';
+    confetti.style.setProperty('--x', (Math.random()*400-200)+'px');
+    confetti.style.setProperty('--y', (Math.random()*400+400)+'px');
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 4000);
+  }
+}
+
+envelope.addEventListener("click", () => {
+  envelope.classList.add("opened");
+  createConfetti(); // Pinkie Pie konfeti
+  setTimeout(() => letter.classList.add("visible"), 200);
+  setTimeout(() => envelope.style.display = "none", 200);
+  bgVideo.play().catch(()=>console.log("Video başlatılamadı."));
+  music.play().catch(()=>console.log("Müzik başlatılamadı."));
+  vinyl.classList.add("spin");
+  setTimeout(() => letter.style.display = "none", 40000);
+});
+</script>
+
+</body>
+</html>
